@@ -1,1 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Finance VIP — Rs. 15,000, Saving Goal & Udhaar</title>
+  <style>
+    :root {
+      --bg: #efe9dc;
+      --surface: #ffffff;
+      --surface-alt: #fcf9f2;
+      --ink: #171717;
+      --muted: #57534e;
+      --line: #dfd4c0;
+      --brand: #14532d;
+      --brand-2: #166534;
+      --brand-ink: #ffffff;
+      --accent: #b45309;
+      --accent-soft: #fef3c7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --ok: #15803d;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(24, 24, 27, 0.06);
+      --card-shadow: 0 4px 12px rgba(20, 83, 45, 0.06);
+    }
 
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(20, 83, 45, 0.08), transparent 42%),
+        radial-gradient(circle at top right, rgba(180, 83, 9, 0.09), transparent 40%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.35;
+      min-height: 100vh;
+    }
+
+    body.urdu-mode {
+      direction: rtl;
+    }
+
+    .app {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #ffffff 0%, #faf5ea 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--brand), #1e7e43);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.92rem;
+      box-shadow: 0 4px 10px rgba(20, 83, 45, 0.25);
+    }
+
+    .title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: var(--brand);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: linear-gradient(135deg, #fef9c3, #fef08a);
+      border: 1px solid #eab308;
+      color: #854d0e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 11px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: var(--brand-ink);
+      border-color: var(--brand);
+    }
+
+    .btn-cash {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: #ffffff;
+      border-color: #15803d;
+      font-size: 0.9rem;
+      padding: 9px 15px;
+      box-shadow: 0 6px 14px rgba(21, 128, 61, 0.22);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #ffffff;
+      border-color: #b91c1c;
+    }
+
+    .btn-soft {
+      background: var(--surface-alt);
+    }
+
+    .led-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 720px) {
+      .led-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .led-card {
+      background: linear-gradient(160deg, #161c18 0%, #0e1310 100%);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 10px 13px;
+      border: 1px solid #29352d;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .led-label {
+      font-size: 0.73rem;
+      color: #a7b8ac;
+      font-weight: 700;
+    }
+
+    .led-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: #4ade80;
+      margin-top: 2px;
+    }
+
+    .led-num.amber {
+      color: #fbbf24;
+    }
+
+    .led-num.rose {
+      color: #f87171;
+    }
+
+    .goal-strip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 7px;
+    }
+
+    .goal-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: var(--ok);
+    }
+
+    .goal-tag.alert {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .bar-track {
+      height: 11px;
+      width: 100%;
+      background: #e7dfd0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #16a34a, #14532d);
+      transition: width 0.25s ease;
+    }
+
+    .bar-fill.alert {
+      background: linear-gradient(90deg, #d97706, #dc2626);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.32fr 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-stack, .right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.95rem;
+      font-weight: 900;
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    @media (max-width: 500px) {
+      .portal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .portal-card {
+      background: linear-gradient(180deg, #ffffff 0%, #faf6ed 100%);
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      user-select: none;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .portal-card:hover {
+      border-color: var(--brand);
+      transform: translateY(-2px);
+    }
+
+    .portal-card.active {
+      border-color: var(--brand);
+      background: linear-gradient(180deg, #ecfdf5 0%, #dcfce7 100%);
+      box-shadow: 0 0 0 2px rgba(20, 83, 45, 0.22);
+    }
+
+    .portal-icon {
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 13px;
+      background: linear-gradient(145deg, #fffdf9, #f3ead8);
+      border: 1px solid #e5d8c0;
+    }
+
+    .portal-name {
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .portal-spent {
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: var(--brand);
+      background: #dcfce7;
+      border: 1px solid #bbf7d0;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .portal-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .entry-box {
+      margin-top: 12px;
+      background: linear-gradient(180deg, #fcfaf5 0%, #f6f0e3 100%);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .inline-form {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input, select {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input.grow, select.grow {
+      flex: 1;
+      min-width: 110px;
+    }
+
+    .udhaar-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .udhaar-stat {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .udhaar-stat-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .udhaar-stat-val {
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+
+    .person-list {
+      max-height: 195px;
+      overflow-y: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 8px;
+    }
+
+    .person-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.82rem;
+    }
+
+    .person-row:last-child {
+      border-bottom: none;
+    }
+
+    .tag-lena {
+      color: var(--ok);
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .tag-dena {
+      color: var(--danger);
+      background: var(--danger-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.72rem;
+    }
+
+    .charts-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chart-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .recent-list {
+      max-height: 200px;
+      overflow-y: auto;
+      font-size: 0.8rem;
+    }
+
+    .log-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .log-row:last-child {
+      border-bottom: none;
+    }
+
+    .del-btn {
+      border: none;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-radius: 6px;
+      font-weight: 900;
+      cursor: pointer;
+      padding: 2px 6px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border-radius: 18px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="badge">PF</div>
+        <div>
+          <div class="title" id="appTitle">Personal Finance VIP</div>
+          <div class="muted" id="monthLabel">Month: --</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="pill" id="goalPill">Saving Goal: Rs. 3,000</span>
+        <button class="btn btn-soft" id="openBudgetBtn" type="button">Budget & Goal</button>
+        <button class="btn btn-soft" id="langBtn" type="button">اردو</button>
+        <button class="btn btn-soft" id="newMonthBtn" type="button">New Month</button>
+      </div>
+    </header>
+
+    <section class="led-strip">
+      <div class="led-card">
+        <div class="led-label" id="lblPocket">Pocket Money</div>
+        <div class="led-num" id="ledPocket">15,000</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblSpent">Total Spent</div>
+        <div class="led-num rose" id="ledSpent">0</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblLeft">Balance Left</div>
+        <div class="led-num amber" id="ledLeft">15,000</div>
+      </div>
+      <div class="led-card">
+        <div class="led-label" id="lblSavingRoom">Saving Goal Cushion</div>
+        <div class="led-num" id="ledSavingRoom">12,000</div>
+      </div>
+    </section>
+
+    <section class="goal-strip">
+      <div class="goal-top">
+        <div class="panel-title" id="goalHeadline">Saving Goal: Rs. 3,000</div>
+        <span class="goal-tag" id="goalStatusBadge">Goal Safe</span>
+      </div>
+      <div class="bar-track">
+        <div class="bar-fill" id="goalBarFill"></div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <div class="left-stack">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title" id="lblPortalsHead">Expense Portals</div>
+            <span class="muted" id="lblSelectedPortal">Selected: Gym</span>
+          </div>
+          <div class="portal-grid" id="portalGrid"></div>
+
+          <form class="entry-box" id="deductForm">
+            <div class="panel-title" id="lblDeductBox">Deduct From Rs. 15,000</div>
+            <div class="inline-form">
+              <select id="portalSelect" class="grow"></select>
+              <input type="number" id="amountInput" placeholder="Rs." min="1" style="width:100px" required />
+              <input type="text" id="noteInput" class="grow" placeholder="Note / Details" />
+              <button class="btn btn-cash" type="submit" id="deductBtn">DEDUCT</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title" id="lblUdhaarHead">Udhaar Khata (Dena / Lena)</div>
+            <span class="muted" id="lblUdhaarHint">Track Dena & Lena</span>
+          </div>
+
+          <div class="udhaar-summary">
+            <div class="udhaar-stat">
+              <div class="udhaar-stat-icon" style="background:#dcfce7;border:1px solid #bbf7d0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.4">
+                  <path d="M12 19V5M5 12l7-7 7 7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="muted" id="lblTotalLena">Lena Hai (Receivable)</div>
+                <div class="udhaar-stat-val" style="color:#15803d" id="valTotalLena">Rs. 0</div>
+              </div>
+            </div>
+
+            <div class="udhaar-stat">
+              <div class="udhaar-stat-icon" style="background:#fee2e2;border:1px solid #fecaca">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.4">
+                  <path d="M12 5v14M19 12l-7 7-7-7"/>
+                </svg>
+              </div>
+              <div>
+                <div class="muted" id="lblTotalDena">Dena Hai (Payable)</div>
+                <div class="udhaar-stat-val" style="color:#b91c1c" id="valTotalDena">Rs. 0</div>
+              </div>
+            </div>
+          </div>
+
+          <form class="entry-box" id="udhaarForm" style="margin-top:0">
+            <div class="inline-form" style="margin-top:0">
+              <select id="udhaarType" style="width:132px">
+                <option value="lena">Lena (لینا)</option>
+                <option value="dena">Dena (دینا)</option>
+              </select>
+              <input type="text" id="udhaarPerson" class="grow" placeholder="Person Name (نام)" required />
+              <input type="number" id="udhaarAmount" placeholder="Rs." min="1" style="width:98px" required />
+            </div>
+            <div class="inline-form">
+              <input type="text" id="udhaarNote" class="grow" placeholder="Note (optional)" />
+              <label style="font-size:0.78rem;font-weight:700;display:inline-flex;align-items:center;gap:4px">
+                <input type="checkbox" id="udhaarAffectPocket" checked />
+                <span id="lblAffectPocket">From Pocket</span>
+              </label>
+              <button type="submit" class="btn btn-primary" id="addUdhaarBtn">Save Udhaar</button>
+            </div>
+          </form>
+
+          <div class="person-list" id="udhaarPeopleList"></div>
+        </section>
+      </div>
+            <div class="right-stack">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title" id="lblChartsHead">Graphical Analytics</div>
+          </div>
+          <div class="charts-stack">
+            <div class="chart-card">
+              <div class="muted" style="font-weight:800;margin-bottom:4px" id="lblPieHead">Where Money Went (Portals)</div>
+              <svg id="pieSvg" viewBox="0 0 360 165" width="100%" height="165"></svg>
+            </div>
+            <div class="chart-card">
+              <div class="muted" style="font-weight:800;margin-bottom:4px" id="lblBarHead">Portal Spending vs Limit</div>
+              <svg id="barSvg" viewBox="0 0 360 170" width="100%" height="170"></svg>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="panel-head" style="margin-bottom:6px">
+              <div class="panel-title" id="lblRecentHead">Recent Entries</div>
+              <button class="btn btn-soft" id="backupBtn" type="button">Backup</button>
+            </div>
+            <div class="recent-list" id="recentLogList"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="budgetModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title" id="modalTitle">Pocket Money, Saving Goal & Portals</div>
+        <button class="btn" id="closeBudgetBtn" type="button">X</button>
+      </div>
+      <div class="inline-form">
+        <label style="flex:1;font-size:0.82rem;font-weight:800">
+          <span id="lblInPocket">Pocket Money (Rs.)</span>
+          <input type="number" id="inPocket" min="100" style="width:100%;margin-top:4px" />
+        </label>
+        <label style="flex:1;font-size:0.82rem;font-weight:800">
+          <span id="lblInGoal">Saving Goal (Rs.)</span>
+          <input type="number" id="inGoal" min="0" style="width:100%;margin-top:4px" />
+        </label>
+      </div>
+      <div id="portalLimitRows" style="margin-top:10px"></div>
+      <div style="margin-top:12px;text-align:right">
+        <button class="btn btn-primary" id="saveBudgetBtn" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "vip_personal_finance_v3_udhaar";
+
+    const DEFAULT_PORTALS = [
+      { id: "gym", en: "Gym", ur: "جم", color: "#15803d", limit: 2000 },
+      { id: "petrol", en: "Petrol", ur: "پیٹرول", color: "#b45309", limit: 3000 },
+      { id: "outing", en: "Outing", ur: "آؤٹنگ", color: "#1d4ed8", limit: 2500 },
+      { id: "kapray", en: "Kapray", ur: "کپڑے", color: "#7e22ce", limit: 2500 },
+      { id: "bike", en: "Bike", ur: "بائیک", color: "#b91c1c", limit: 1500 },
+      { id: "other", en: "Other", ur: "دیگر", color: "#475569", limit: 1500 }
+    ];
+
+    const TEXT = {
+      en: {
+        title: "Personal Finance VIP",
+        pocket: "Pocket Money",
+        spent: "Total Spent",
+        left: "Balance Left",
+        savingRoom: "Saving Goal Cushion",
+        portalsHead: "Expense Portals",
+        deductBox: "Deduct From Rs. 15,000",
+        deductBtn: "DEDUCT",
+        udhaarHead: "Udhaar Khata (Dena / Lena)",
+        udhaarHint: "Track Dena & Lena",
+        totalLena: "Lena Hai (Receivable)",
+        totalDena: "Dena Hai (Payable)",
+        affectPocket: "From Pocket",
+        saveUdhaar: "Save Udhaar",
+        chartsHead: "Graphical Analytics",
+        pieHead: "Where Money Went (Portals)",
+        barHead: "Portal Spending vs Limit",
+        recentHead: "Recent Entries",
+        budgetBtn: "Budget & Goal",
+        langBtn: "اردو",
+        newMonthBtn: "New Month",
+        backupBtn: "Backup",
+        modalTitle: "Pocket Money, Saving Goal & Portals",
+        inPocket: "Pocket Money (Rs.)",
+        inGoal: "Saving Goal (Rs.)",
+        saveBtn: "Save"
+      },
+      ur: {
+        title: "پرسنل فائنانس وی آئی پی",
+        pocket: "پاکٹ منی",
+        spent: "کل خرچ",
+        left: "باقی رقم",
+        savingRoom: "سیونگ گول گنجائش",
+        portalsHead: "اخراجات کے پورٹلز",
+        deductBox: "15,000 روپے میں سے خرچ منہا کریں",
+        deductBtn: "منہا کریں",
+        udhaarHead: "ادھار کھاتہ (دینا / لینا)",
+        udhaarHint: "دینا اور لینا کا حساب",
+        totalLena: "لینا ہے (واپس آنے والی رقم)",
+        totalDena: "دینا ہے (واپس کرنی والی رقم)",
+        affectPocket: "پاکٹ منی سے",
+        saveUdhaar: "ادھار محفوظ کریں",
+        chartsHead: "گرافیکل حساب",
+        pieHead: "پیسے کہاں گئے (پورٹلز)",
+        barHead: "پورٹل خرچ بمقابلہ حد",
+        recentHead: "حالیہ اندراجات",
+        budgetBtn: "بجٹ اور گول",
+        langBtn: "Roman",
+        newMonthBtn: "نیا مہینہ",
+        backupBtn: "بیک اپ",
+        modalTitle: "پاکٹ منی، سیونگ گول اور پورٹلز",
+        inPocket: "پاکٹ منی (روپے)",
+        inGoal: "سیونگ گول (روپے)",
+        saveBtn: "محفوظ کریں"
+      }
+    };
+
+    function getMonthKey() {
+      const now = new Date();
+      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+    }
+
+    function defaultState() {
+      return {
+        lang: "en",
+        monthKey: getMonthKey(),
+        pocketMoney: 15000,
+        savingGoal: 3000,
+        selectedPortal: "gym",
+        portals: DEFAULT_PORTALS.map(p => ({ ...p })),
+        logs: [],
+        udhaarEntries: []
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          portals: Array.isArray(parsed.portals) && parsed.portals.length ? parsed.portals : DEFAULT_PORTALS.map(p => ({ ...p })),
+          logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+          udhaarEntries: Array.isArray(parsed.udhaarEntries) ? parsed.udhaarEntries : []
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {}
+    }
+
+    function fmt(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    function pLabel(p) {
+      return state.lang === "ur" ? p.ur : p.en;
+    }
+
+    function pIcon(id) {
+      if (id === "gym") return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#15803d" stroke-width="2.2"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg>`;
+      if (id === "petrol") return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2.2"><path d="M4 20V6a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v14M4 20h11M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-2-2"/></svg>`;
+      if (id === "outing") return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1d4ed8" stroke-width="2.2"><path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>`;
+      if (id === "kapray") return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7e22ce" stroke-width="2.2"><path d="M6 4l4 2h4l4-2 3 4-3 2v10H6V10L3 8l3-4z"/></svg>`;
+      if (id === "bike") return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2.2"><circle cx="6" cy="17" r="3.5"/><circle cx="18" cy="17" r="3.5"/><path d="M6 17l5-7h4l3 7M11 10l-2-4h3"/></svg>`;
+      return `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+    }
+
+    function spentFor(id) {
+      return state.logs.filter(x => x.portalId === id).reduce((s, x) => s + x.amount, 0);
+    }
+
+    function totalSpent() {
+      const portalSpend = state.logs.reduce((s, x) => s + x.amount, 0);
+      const udhaarOutflow = state.udhaarEntries
+        .filter(u => u.affectPocket && u.type === "lena")
+        .reduce((s, u) => s + u.amount, 0);
+      return portalSpend + udhaarOutflow;
+    }
+
+    function renderPortals() {
+      const grid = document.getElementById("portalGrid");
+      const sel = document.getElementById("portalSelect");
+      grid.innerHTML = "";
+      sel.innerHTML = "";
+
+      state.portals.forEach(p => {
+        const sp = spentFor(p.id);
+        const rem = p.limit - sp;
+        const active = state.selectedPortal === p.id;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "portal-card" + (active ? " active" : "");
+        btn.innerHTML = `
+          <div class="portal-icon">${pIcon(p.id)}</div>
+          <div class="portal-name">${pLabel(p)}</div>
+          <div class="portal-spent">Rs. ${fmt(sp)}</div>
+          <div class="portal-sub">${state.lang === "ur" ? "حد باقی" : "Cap Left"}: Rs. ${fmt(rem)}</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedPortal = p.id;
+          saveState();
+          renderAll();
+        });
+        grid.appendChild(btn);
+
+        const opt = document.createElement("option");
+        opt.value = p.id;
+        opt.textContent = pLabel(p);
+        if (active) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const cur = state.portals.find(p => p.id === state.selectedPortal) || state.portals[0];
+      document.getElementById("lblSelectedPortal").textContent =
+        `${state.lang === "ur" ? "منتخب" : "Selected"}: ${cur ? pLabel(cur) : "--"}`;
+    }
+
+    function renderUdhaar() {
+      const lenaTotal = state.udhaarEntries
+        .filter(u => u.type === "lena")
+        .reduce((s, u) => s + u.amount, 0);
+      const denaTotal = state.udhaarEntries
+        .filter(u => u.type === "dena")
+        .reduce((s, u) => s + u.amount, 0);
+
+      document.getElementById("valTotalLena").textContent = `Rs. ${fmt(lenaTotal)}`;
+      document.getElementById("valTotalDena").textContent = `Rs. ${fmt(denaTotal)}`;
+
+      const list = document.getElementById("udhaarPeopleList");
+      if (!state.udhaarEntries.length) {
+        list.innerHTML = `<div class="muted" style="padding:10px">${state.lang === "ur" ? "ابھی کوئی ادھار اندراج نہیں" : "No Udhaar entries yet"}</div>`;
+        return;
+      }
+
+      list.innerHTML = state.udhaarEntries.map(u => {
+        const isLena = u.type === "lena";
+        const badgeText = isLena
+          ? (state.lang === "ur" ? "لینا ہے" : "LENA")
+          : (state.lang === "ur" ? "دینا ہے" : "DENA");
+        const badgeCls = isLena ? "tag-lena" : "tag-dena";
+        return `
+          <div class="person-row">
+            <div>
+              <span class="${badgeCls}">${badgeText}</span>
+              <strong style="margin:0 4px">${u.person}</strong>
+              <span class="muted">${u.note || ""}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <strong>Rs. ${fmt(u.amount)}</strong>
+              <button type="button" class="btn btn-soft" style="padding:2px 7px;font-size:0.72rem" data-settle="${u.id}">
+                ${state.lang === "ur" ? "کلیئر" : "Settle"}
+              </button>
+              <button type="button" class="del-btn" data-udel="${u.id}">x</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      list.querySelectorAll("[data-settle]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-settle"));
+          const target = state.udhaarEntries.find(x => x.id === id);
+          if (target && target.affectPocket && target.type === "lena") {
+            state.pocketMoney = Number(state.pocketMoney) + Number(target.amount);
+          }
+          state.udhaarEntries = state.udhaarEntries.filter(x => x.id !== id);
+          saveState();
+          renderAll();
+        });
+      });
+
+      list.querySelectorAll("[data-udel]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-udel"));
+          state.udhaarEntries = state.udhaarEntries.filter(x => x.id !== id);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function renderSummary() {
+      const pocket = Number(state.pocketMoney) || 15000;
+      const goal = Number(state.savingGoal) || 3000;
+      const spent = totalSpent();
+      const left = pocket - spent;
+      const cushion = left - goal;
+      const safeCap = Math.max(0, pocket - goal);
+
+      document.getElementById("ledPocket").textContent = fmt(pocket);
+      document.getElementById("ledSpent").textContent = fmt(spent);
+      document.getElementById("ledLeft").textContent = fmt(left);
+      document.getElementById("ledSavingRoom").textContent = fmt(cushion);
+      document.getElementById("goalPill").textContent =
+        state.lang === "ur" ? `سیونگ گول: ${fmt(goal)} روپے` : `Saving Goal: Rs. ${fmt(goal)}`;
+      document.getElementById("monthLabel").textContent =
+        state.lang === "ur" ? `مہینہ: ${state.monthKey}` : `Month: ${state.monthKey}`;
+
+      const pct = pocket > 0 ? Math.min(100, Math.round((spent / pocket) * 100)) : 0;
+      const fill = document.getElementById("goalBarFill");
+      const badge = document.getElementById("goalStatusBadge");
+      const headline = document.getElementById("goalHeadline");
+      fill.style.width = `${pct}%`;
+
+      if (left >= goal) {
+        fill.classList.remove("alert");
+        badge.classList.remove("alert");
+        badge.textContent = state.lang === "ur" ? "سیونگ گول محفوظ" : "Goal Safe";
+        headline.textContent =
+          state.lang === "ur"
+            ? `سیونگ گول: ${fmt(goal)} روپے محفوظ | خرچ گنجائش: ${fmt(safeCap)} روپے`
+            : `Saving Goal: Rs. ${fmt(goal)} Safe | Spend Cap: Rs. ${fmt(safeCap)}`;
+      } else {
+        fill.classList.add("alert");
+        badge.classList.add("alert");
+        badge.textContent = state.lang === "ur" ? "گول میں کمی" : "Goal Short";
+        headline.textContent =
+          state.lang === "ur"
+            ? `سیونگ گول میں ${fmt(goal - left)} روپے کم پڑ رہے ہیں`
+            : `Saving goal short by Rs. ${fmt(goal - left)}`;
+      }
+    }
+
+    function renderCharts() {
+      const pieSvg = document.getElementById("pieSvg");
+      const barSvg = document.getElementById("barSvg");
+      const rows = state.portals.map(p => ({
+        name: pLabel(p),
+        spent: spentFor(p.id),
+        limit: Number(p.limit) || 1,
+        color: p.color
+      }));
+
+      const grand = rows.reduce((s, r) => s + r.spent, 0);
+      let pieContent = "";
+
+      if (grand <= 0) {
+        pieContent = `<circle cx="88" cy="82" r="54" fill="#e5dec9"/><text x="166" y="86" font-size="11.5" fill="#57534e">No expense deducted yet</text>`;
+      } else {
+        const cx = 88, cy = 82, r = 55;
+        let angle = -Math.PI / 2;
+        rows.forEach((row, i) => {
+          if (row.spent <= 0) return;
+          const sweep = (row.spent / grand) * Math.PI * 2;
+          const end = angle + sweep;
+          const x1 = cx + r * Math.cos(angle);
+          const y1 = cy + r * Math.sin(angle);
+          const x2 = cx + r * Math.cos(end);
+          const y2 = cy + r * Math.sin(end);
+          const large = sweep > Math.PI ? 1 : 0;
+          pieContent += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${row.color}" stroke="#fff" stroke-width="1.5"/>`;
+
+          const ly = 22 + i * 23;
+          const share = Math.round((row.spent / grand) * 100);
+          pieContent += `<rect x="164" y="${ly - 9}" width="11" height="11" rx="2" fill="${row.color}"/>`;
+          pieContent += `<text x="180" y="${ly}" font-size="11" font-weight="700" fill="#1c1917">${row.name}: Rs. ${fmt(row.spent)} (${share}%)</text>`;
+          angle = end;
+        });
+      }
+      pieSvg.innerHTML = pieContent;
+
+      const maxScale = Math.max(1000, ...rows.map(r => Math.max(r.spent, r.limit)));
+      let barContent = `<line x1="36" y1="142" x2="348" y2="142" stroke="#a8a29e" stroke-width="1.2"/>`;
+
+      rows.forEach((row, idx) => {
+        const x = 42 + idx * 50;
+        const limH = Math.round((row.limit / maxScale) * 112);
+        const spnH = Math.round((row.spent / maxScale) * 112);
+
+        barContent += `<rect x="${x}" y="${142 - limH}" width="18" height="${limH}" rx="2" fill="#d6d3d1"/>`;
+        barContent += `<rect x="${x + 20}" y="${142 - spnH}" width="18" height="${spnH}" rx="2" fill="${row.color}"/>`;
+        barContent += `<text x="${x + 19}" y="158" text-anchor="middle" font-size="9.5" font-weight="700" fill="#292524">${row.name.slice(0, 7)}</text>`;
+      });
+      barSvg.innerHTML = barContent;
+    }
+
+    function renderLogs() {
+      const box = document.getElementById("recentLogList");
+      if (!state.logs.length) {
+        box.innerHTML = `<div class="muted">--</div>`;
+        return;
+      }
+      box.innerHTML = state.logs.slice(0, 20).map(item => {
+        const p = state.portals.find(x => x.id === item.portalId);
+        const pName = p ? pLabel(p) : item.portalId;
+        return `
+          <div class="log-row">
+            <span><strong>${pName}</strong> • ${item.note || item.date} <span class="muted">(${item.time})</span></span>
+            <span>
+              <strong>-Rs. ${fmt(item.amount)}</strong>
+              <button type="button" class="del-btn" data-id="${item.id}">x</button>
+            </span>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll(".del-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = Number(btn.getAttribute("data-id"));
+          state.logs = state.logs.filter(x => x.id !== id);
+          saveState();
+          renderAll();
+        });
+      });
+    }
+
+    function applyLang() {
+      const t = TEXT[state.lang === "ur" ? "ur" : "en"];
+      document.body.classList.toggle("urdu-mode", state.lang === "ur");
+      document.getElementById("appTitle").textContent = t.title;
+      document.getElementById("lblPocket").textContent = t.pocket;
+      document.getElementById("lblSpent").textContent = t.spent;
+      document.getElementById("lblLeft").textContent = t.left;
+      document.getElementById("lblSavingRoom").textContent = t.savingRoom;
+      document.getElementById("lblPortalsHead").textContent = t.portalsHead;
+      document.getElementById("lblDeductBox").textContent = t.deductBox;
+      document.getElementById("deductBtn").textContent = t.deductBtn;
+      document.getElementById("lblUdhaarHead").textContent = t.udhaarHead;
+      document.getElementById("lblUdhaarHint").textContent = t.udhaarHint;
+      document.getElementById("lblTotalLena").textContent = t.totalLena;
+      document.getElementById("lblTotalDena").textContent = t.totalDena;
+      document.getElementById("lblAffectPocket").textContent = t.affectPocket;
+      document.getElementById("addUdhaarBtn").textContent = t.saveUdhaar;
+      document.getElementById("lblChartsHead").textContent = t.chartsHead;
+      document.getElementById("lblPieHead").textContent = t.pieHead;
+      document.getElementById("lblBarHead").textContent = t.barHead;
+      document.getElementById("lblRecentHead").textContent = t.recentHead;
+      document.getElementById("openBudgetBtn").textContent = t.budgetBtn;
+      document.getElementById("langBtn").textContent = t.langBtn;
+      document.getElementById("newMonthBtn").textContent = t.newMonthBtn;
+      document.getElementById("backupBtn").textContent = t.backupBtn;
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("lblInPocket").textContent = t.inPocket;
+      document.getElementById("lblInGoal").textContent = t.inGoal;
+      document.getElementById("saveBudgetBtn").textContent = t.saveBtn;
+    }
+
+    function renderAll() {
+      applyLang();
+      renderPortals();
+      renderUdhaar();
+      renderSummary();
+      renderCharts();
+      renderLogs();
+    }
+
+    document.getElementById("deductForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const portalId = document.getElementById("portalSelect").value;
+      const amount = Number(document.getElementById("amountInput").value);
+      const note = document.getElementById("noteInput").value.trim();
+      if (!portalId || amount <= 0) return;
+
+      const now = new Date();
+      state.selectedPortal = portalId;
+      state.logs.unshift({
+        id: Date.now(),
+        portalId,
+        amount,
+        note,
+        date: now.toISOString().slice(0, 10),
+        time: now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+      });
+      document.getElementById("amountInput").value = "";
+      document.getElementById("noteInput").value = "";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("udhaarForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const type = document.getElementById("udhaarType").value;
+      const person = document.getElementById("udhaarPerson").value.trim();
+      const amount = Number(document.getElementById("udhaarAmount").value);
+      const note = document.getElementById("udhaarNote").value.trim();
+      const affectPocket = document.getElementById("udhaarAffectPocket").checked;
+      if (!person || amount <= 0) return;
+
+      state.udhaarEntries.unshift({
+        id: Date.now(),
+        type,
+        person,
+        amount,
+        note,
+        affectPocket
+      });
+      document.getElementById("udhaarPerson").value = "";
+      document.getElementById("udhaarAmount").value = "";
+      document.getElementById("udhaarNote").value = "";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("portalSelect").addEventListener("change", e => {
+      state.selectedPortal = e.target.value;
+      saveState();
+      renderPortals();
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ur" ? "en" : "ur";
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("newMonthBtn").addEventListener("click", () => {
+      state.monthKey = getMonthKey();
+      state.logs = [];
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("backupBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "personal-finance-vip-15k-udhaar.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("openBudgetBtn").addEventListener("click", () => {
+      document.getElementById("inPocket").value = state.pocketMoney;
+      document.getElementById("inGoal").value = state.savingGoal;
+      document.getElementById("portalLimitRows").innerHTML = state.portals.map(p => `
+        <div class="inline-form">
+          <span style="flex:1;font-weight:800">${pLabel(p)}</span>
+          <input type="number" class="p-lim-inp" data-id="${p.id}" value="${p.limit}" min="0" style="width:120px" />
+        </div>
+      `).join("");
+      document.getElementById("budgetModal").classList.add("open");
+    });
+
+    document.getElementById("closeBudgetBtn").addEventListener("click", () => {
+      document.getElementById("budgetModal").classList.remove("open");
+    });
+
+    document.getElementById("saveBudgetBtn").addEventListener("click", () => {
+      const pVal = Number(document.getElementById("inPocket").value);
+      const gVal = Number(document.getElementById("inGoal").value);
+      if (pVal > 0) state.pocketMoney = pVal;
+      if (gVal >= 0) state.savingGoal = gVal;
+
+      document.querySelectorAll(".p-lim-inp").forEach(inp => {
+        const id = inp.getAttribute("data-id");
+        const lim = Number(inp.value);
+        const found = state.portals.find(x => x.id === id);
+        if (found && lim >= 0) found.limit = lim;
+      });
+
+      document.getElementById("budgetModal").classList.remove("open");
+      saveState();
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
